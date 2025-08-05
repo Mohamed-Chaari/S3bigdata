@@ -1,0 +1,62 @@
+SELECT table_name FROM user_tables;
+-> affiche tous table crée
+tous commandes fini avec ;
+DESC nomTable;
+
+LDD -> crée, modifier, supprimer
+affectent la structure de la base de données
+cad objet (table,vues,...)
+
+CREATE TABLE nom_table(
+col1 type [default x] [contr col],
+...,
+[contr table] );
+
+type: NUMBER(taille, après_virgule),CHAR(fixe), VARCHAR2(max), DATE, TIME, TIMESTAMP
+
+contr:
+NULL/NOT NULL, UNIQUE, PRIMARY KEY, CHECK( col>x | col IN ('z','y','x')),
+col REFERENCES nomTable(nomCol) []
+col FOREIGN KEY REFERENCES nomTable(nomCol) [ON DELETE {CASCADE | SET NULL}] 
+
+CONSTRAINT nom_contr ...
+ALTER TABLE nomTable DROP CONSTRAINT nom_contr;
+
+Contraintes de Colonne : S'appliquent à une seule colonne
+Contraintes de Table : définir des règles qui s'appliquent à plusieurs colonnes
+	UNIQUE(col1,col2)
+	
+MODIFICATION: ALTER TABLE nomTable ...
+x ADD( nomCol type [contr],... ) -> ajouter new col
+x MODIFY ( nomCol type [contr] ) -> modify taille ou contr
+x DROP COLUMN (col_i) -> supprime col
+x ADD CONSTRAINT nom_contr -> ajoute contr
+-> supprime contr
+x DROP CONSTRAINT -> non pk
+x DROP PRIMARY KEY CASCADE -> pk
+SELECT * FROM user_constraints [WHERE table_name='nomTable']
+-> non nommé
+
+affiche tous constraint
+SELECT constraint_name, constraint_type, table_name FROM user_constraints;
+
+SUPPRIME et +:
+DROP TABLE tab [CASCADE CONSTRAINTS] [] si contr refren existe
+x RENAME tabx to taby
+CREATE SYNONYM nomSynonyme FOR nomTable
+
+LMD: affectent uniquement les données d'une table (lignes et col)
+LMD -> insertion,modification,supprision
+
+pour tab de n col, insere tuples (),(),()
+INSERT INTO tab VALUES(val1,...,valn);
+INSERT INTO tab (liste_col) VALUES (val1,...,valp)
+INSERT INTO tab SELECT col_i FROM tab2 WHERE (...)
+
+UPDATE tab SET col=exp [WHERE ()]
+
+DELETE FROM tab [WHERE ()]
+TRUNCATE TABLE tab -> supprime tous tuple = vider
+
+LID
+voir chapiter 1

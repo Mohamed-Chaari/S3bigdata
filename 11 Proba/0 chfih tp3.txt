@@ -1,0 +1,51 @@
+import numpy as np
+import matplotlib.pyplot as plt
+import scipy.stats as stats
+
+ich fih tp3
+
+" ta3ref kol loi chnoma les parametre mta3o => np.random.IsmLoi(parametre) bach ta3mel simulation, o ba3d .hist bach tara les valeur, .pdf fonction densité , .cdf fonction repartition "
+
+ok 3andek plt.plot(x,y)
+
+x: chno 3andek fil l'axe des abscisses, o 3ala 5ater na7kiw 3ala des loi continue, donc nest7ako barcha valeur
+	=> x = np.linspace(a,b,n) n valeur entre a et b
+	
+y = des valeur par rapport a x
+test7ak il fonction densité: hadi pdf o cdf hiya fonction repartition
+	kima haka y = stats.ismLoi.pdf(...)  cdf(...)
+	o ... yetbadlo hasb il loi
+
+Loi Uniforme: y=stats.uniform.pdf(x, a, b)
+	a: début de l'intervalle
+	b: longeur de l'intervalle
+	
+Loi exponentielle: y=stats.expon.pdf(x, scale=1/lambda)
+	 "soit loi exponentielle de parametre lambda"
+	 scale = 1/lambda 
+	
+Loi normale: y=stats.norm.pdf(x, mu, sigma)
+	mu = esperance , sigma = ecarttype
+
+x = np.random.ismLoi(...)
+
+taw na7kiw 3al simulation: affiche n valeurs qui est distrubué sur loi
+bach ta3mel affichage: 
+plt.hist(x,bins=100) : affiche kifach les valeurs de x distrubué sur intervalle imkasam 3ala 100
+plt.hist(x,bins=100,density=True) : same shit ama il integral iji egal = 1 => fonction densité terkib 3lih
+
+taw les parametre,  np.random.ismLoi(...) identique lil lo5rin
+size=n: crée simulation de n valeur
+
+loi uniform: np.random.uniform(a, b, size=n)
+	a: début de l'intervalle
+	b: longeur de l'intervalle
+	
+Loi exponentielle: 	np.random.exponential(scale=1/lambda, size=n)
+    "soit loi exponentielle de parametre lambda"
+	 scale = 1/lambda 
+	 
+Loi normale: np.random.normal(mu, sigma, size=...)
+	mu = esperance , sigma = ecarttype
+
+

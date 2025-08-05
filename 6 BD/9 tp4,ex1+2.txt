@@ -1,0 +1,73 @@
+hal pl/sql tarak fahem il structure general o kifech it controli il curseur haki akwa haja
+ex3 o 4 fihom des fonctions donc zayed
+
+EX1: Soit la table RES(NO).
+Écrire un bloc PL/SQL qui insère les chiffres de 1 à 100 dans cette table.
+
+BEGIN
+   FOR i IN 1..100 LOOP
+      INSERT INTO RES (NO) VALUES (i);
+   END LOOP;
+   COMMIT;
+END;
+/
+
+ex2 image
+-- objective de exercice2, faire sans avg
+On considère la table suivante :
+PILOTE(Matricule, Nom, Ville, Age, Salaire).
+Écrire un programme PL/SQL qui calcule la moyenne des salaires des pilotes dont l’âge est
+entre 30 et 40 ans.
+
+DECLARE
+   CURSOR pilote_cursor IS 
+      SELECT Salaire FROM PILOTE WHERE Age BETWEEN 30 AND 40; 
+   v_salaire PILOTE.Salaire%TYPE;      
+   v_total_salaires PILOTE.Salaire%TYPE := 0; 
+   v_moyenne_salaires PILOTE.Salaire%TYPE;  
+BEGIN
+   OPEN pilote_cursor;
+
+   LOOP
+      FETCH pilote_cursor INTO v_salaire; 
+      
+      EXIT WHEN pilote_cursor%NOTFOUND; 
+      v_total_salaires := v_total_salaires + v_salaire; 
+   END LOOP;
+
+   -- Calculer la moyenne en utilisant %ROWCOUNT et éviter division par zero
+   IF pilote_cursor%ROWCOUNT > 0 THEN
+      v_moyenne_salaires := v_total_salaires / pilote_cursor%ROWCOUNT;
+      DBMS_OUTPUT.PUT_LINE('La moyenne des salaires des pilotes âgés entre 30 et 40 ans est : ' || v_moyenne_salaires);
+   ELSE
+      DBMS_OUTPUT.PUT_LINE('Aucun pilote trouvé dans cette tranche d''âge.');
+   END IF;
+   
+   CLOSE pilote_cursor;
+END;
+/
+
+BONUS:
+crée bloc pl/sql qui ajoute 500 au employé du département 10 et 200  du département 20
+
+DECLARE
+  CURSOR c1 IS
+    SELECT *
+    FROM emp
+    WHERE deptno IN (10, 20)
+    FOR UPDATE OF sal; -- Verrouiller la colonne sal pour mise à jour
+
+BEGIN
+  FOR rec IN c1 LOOP
+    IF rec.deptno = 10 THEN
+      UPDATE emp
+      SET sal = sal + 500
+      WHERE CURRENT OF c1;
+    ELSIF rec.deptno = 20 THEN
+      UPDATE emp
+      SET sal = sal + 200
+      WHERE CURRENT OF c1;
+    END IF;
+  END LOOP;
+  COMMIT; 
+END;
